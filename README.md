@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.jpg" alt="Noodle. A page builder for Moodle." width="100%">
+  <img src="docs/images/banner.png" alt="Noodle, part of Toodls. Blocks in. Clean HTML out. Self-hosted page building with a live preview: Moodle HTML, no backend, runs on Docker or as static files, MIT licence. Moodle gets a Page or Label (page.html)." width="100%">
 </p>
 
 <p align="center">
