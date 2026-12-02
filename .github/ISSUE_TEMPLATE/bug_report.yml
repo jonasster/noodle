@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in the builder, the exported HTML or an import does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a **security problem**, please use the private form instead (Security → Report a vulnerability), not an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Add a … block
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Builder
+        - Exported HTML pasted into Moodle
+        - Importing HTML, a course package or a .noodle file
+        - Install or update
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Noodle version or commit
+      placeholder: 0.1.0, or the commit you run
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, Moodle version and how you run Noodle
+      placeholder: Firefox 133, Moodle 4.5 with TinyMCE, Docker image
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, the browser console, or a .noodle file that shows the problem (remove anything private first).

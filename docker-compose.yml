@@ -1,0 +1,12 @@
+# Runs Noodle from the published image. To build from source instead: docker compose up -d --build
+services:
+  noodle:
+    image: ghcr.io/jonasster/noodle:latest
+    build: .
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:80"
+    environment:
+      SOURCE_URL: ${SOURCE_URL:-}
+      HUB_URL: ${HUB_URL:-}
+      NOINDEX: ${NOINDEX:-false}
+    restart: unless-stopped

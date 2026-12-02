@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t noodle:ci .
+      - name: The container starts, serves the app and applies its settings
+        run: |
+          docker run -d --name noodle -p 8080:80 -e SOURCE_URL=https://github.com/example/noodle -e NOINDEX=true noodle:ci
+          for i in $(seq 1 20); do curl -fs http://localhost:8080/ >/dev/null && break; sleep 1; done
+          curl -fs http://localhost:8080/builder | grep -q '<div id="root">'
+          curl -fs http://localhost:8080/config.js | grep -q 'https://github.com/example/noodle'
+          curl -fsI http://localhost:8080/ | grep -qi 'x-robots-tag: noindex'
+          docker rm -f noodle

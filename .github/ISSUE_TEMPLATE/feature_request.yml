@@ -1,0 +1,26 @@
+name: Idea or request
+description: A block, a theme, a check or a workflow you would like Noodle to have.
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: The page or the teaching problem you have in mind, more than the solution. "Learners miss the deadlines on my course page" tells us more than "add a Y block".
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: In Noodle, in Moodle's editor, in another tool, or not at all.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could work, if you have something in mind. Sketches welcome.
+  - type: textarea
+    id: moodle
+    attributes:
+      label: Moodle constraints
+      description: Anything about your Moodle that matters, such as the editor, filters or allowed HTML.

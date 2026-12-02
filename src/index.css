@@ -1,0 +1,189 @@
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * The builder's look follows the Toodls brand guide: ink on cream paper, 1.5px ink outlines,
+ * Noodle's gold for its own states, one brick primary on an ink drop. The generated page in the
+ * preview has its own themes (src/lib/themes.ts) and none of these tokens reach it.
+ */
+@layer base {
+  :root {
+    --font-heading: 'Inter Tight Variable';
+    --font-sans: 'Geist Variable';
+    --font-mono: 'Geist Mono Variable';
+
+    /* Surfaces */
+    --background: 46 81% 92%;        /* paper #FBF3D9 */
+    --surface-2: 46 100% 96%;        /* paper 2 #FFFAEA: canvas and panels */
+    --surface-3: 47 71% 88%;         /* paper 3 #F6ECC9: panel heads */
+    --card: 46 100% 97%;             /* card #FFFCF2 */
+    --popover: 46 100% 97%;
+
+    /* Ink */
+    --foreground: 211 37% 24%;       /* ink #263B52 */
+    --card-foreground: 211 37% 24%;
+    --popover-foreground: 211 37% 24%;
+    --muted-foreground: 212 19% 36%; /* ink 3 #4A5A6C */
+    --outline: 211 37% 24%;          /* 1.5px outlines on controls and cards */
+    --drop: 211 37% 24%;             /* the 3px drop under a primary button */
+
+    /* Brand roles */
+    --primary: 11 74% 42%;           /* brick #B9381C */
+    --primary-foreground: 0 0% 100%;
+    --gold: 40 90% 56%;              /* Noodle gold #F4B02C: fills under an ink outline */
+    --gold-tint: 43 93% 88%;         /* #FDEDC4: selected and hover backgrounds */
+    --gold-deep: 39 100% 27%;        /* #8A5A00: small labels and icons */
+    --secondary: 43 93% 88%;
+    --secondary-foreground: 211 37% 24%;
+    --muted: 47 71% 88%;
+    --accent: 43 93% 88%;
+    --accent-foreground: 211 37% 24%;
+    --success: 176 77% 24%;          /* teal deep #0E6E68 */
+    --success-tint: 168 52% 87%;
+    --destructive: 341 61% 43%;      /* pink deep #B02A55 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Lines */
+    --border: 45 43% 81%;            /* line #E3D8B8: hairlines and dividers */
+    --input: 212 19% 36%;            /* form control outlines, 3:1 or more on card */
+    --ring: 211 37% 24%;
+
+    --radius: 0.75rem;
+
+    --ease-land: cubic-bezier(0.1, 0.75, 0.15, 1);
+    --ease-whip: cubic-bezier(0.85, 0, 0.15, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Dark: the Toodls dusk. Ink surfaces, cream text; the primary turns cream. */
+  .dark {
+    --background: 213 39% 15%;
+    --surface-2: 212 38% 19%;
+    --surface-3: 212 34% 23%;
+    --card: 211 37% 21%;
+    --popover: 211 37% 21%;
+
+    --foreground: 46 81% 92%;
+    --card-foreground: 46 81% 92%;
+    --popover-foreground: 46 81% 92%;
+    --muted-foreground: 44 30% 76%;
+    --outline: 45 43% 81%;
+    --drop: 214 45% 9%;
+
+    --primary: 46 81% 92%;
+    --primary-foreground: 211 37% 24%;
+    --gold: 40 90% 56%;
+    --gold-tint: 39 45% 26%;
+    --gold-deep: 43 93% 76%;
+    --secondary: 39 45% 26%;
+    --secondary-foreground: 46 81% 92%;
+    --muted: 212 34% 25%;
+    --accent: 39 45% 26%;
+    --accent-foreground: 46 81% 92%;
+    --success: 168 52% 70%;
+    --success-tint: 176 50% 18%;
+    --destructive: 341 75% 72%;
+    --destructive-foreground: 213 39% 15%;
+
+    --border: 212 25% 30%;
+    --input: 44 30% 70%;
+    --ring: 43 93% 76%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'ss01' 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    letter-spacing: -0.025em;
+  }
+
+  /* The parts of the page the browser draws, in the palette. */
+  ::selection {
+    background: hsl(var(--gold-tint));
+    color: hsl(var(--foreground));
+  }
+
+  input, textarea, [contenteditable] {
+    caret-color: hsl(var(--primary));
+  }
+
+  .dark input, .dark textarea, .dark [contenteditable] {
+    caret-color: hsl(var(--gold));
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--input) / 0.45) transparent;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Small uppercase label: Geist Mono 600, +0.07em, as in the brand guide. */
+  .label-mono {
+    @apply font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.07em];
+  }
+
+  /* A primary button sits on a 3px ink drop, lifts 2px on hover and presses into the drop. */
+  .btn-drop {
+    box-shadow: 0 3px 0 hsl(var(--drop));
+    transition: transform 160ms var(--ease-land), box-shadow 160ms var(--ease-land), background-color 160ms var(--ease-land);
+  }
+
+  .btn-drop:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 hsl(var(--drop));
+  }
+
+  .btn-drop:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 hsl(var(--drop));
+    transition-timing-function: var(--ease-spring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn-drop:hover:not(:disabled) {
+    transform: none;
+  }
+}
